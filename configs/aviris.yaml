@@ -1,0 +1,21 @@
+name: "AVIRIS (224 bands)"
+description: "AVIRIS legacy spectrometer, 380-2500 nm"
+n_bands: 224
+tile_size: 8
+wavelength_min: 380.0
+wavelength_max: 2500.0
+target_bands: 24
+max_tiles: 4000
+threshold_percentile: 99.0
+
+# Water vapor absorption bands (reported but not removed)
+water_vapor_nm:
+  - [1340, 1460]
+  - [1790, 1960]
+
+# Pre-registered control strategy (committed before any testing)
+controls:
+  own_shuffle: true
+  flat_degenerate: true
+  positive_control: "linear_trend_0.3"
+  counterfactual: "inverted_spectrum"
